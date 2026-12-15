@@ -1,0 +1,10 @@
+.env
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.tmp
+# email drafts written by the agent (keep the folder)
+outbox/*
+!outbox/.gitkeep
+audit.log

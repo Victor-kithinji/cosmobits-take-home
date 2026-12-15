@@ -1,0 +1,55 @@
+{
+  "owner": "Loan officer (fictional)",
+  "timezone": "Africa/Nairobi",
+  "today": "2026-12-14",
+  "events": [
+    {
+      "id": "e1",
+      "title": "Branch team stand-up",
+      "start": "2026-12-14T08:30",
+      "end": "2026-12-14T09:00",
+      "attendees": []
+    },
+    {
+      "id": "e2",
+      "title": "Site visit: A-101 shop",
+      "start": "2026-12-15T10:00",
+      "end": "2026-12-15T11:30",
+      "attendees": [
+        "a101@example.com"
+      ]
+    },
+    {
+      "id": "e3",
+      "title": "Credit committee",
+      "start": "2026-12-15T14:00",
+      "end": "2026-12-15T16:00",
+      "attendees": []
+    },
+    {
+      "id": "e4",
+      "title": "Lunch",
+      "start": "2026-12-16T13:00",
+      "end": "2026-12-16T14:00",
+      "attendees": []
+    },
+    {
+      "id": "e5",
+      "title": "Weekly portfolio review",
+      "start": "2026-12-17T15:00",
+      "end": "2026-12-17T16:00",
+      "attendees": [
+        "manager@example.com"
+      ]
+    },
+    {
+      "id": "e6",
+      "title": "Farm visit: A-102",
+      "start": "2026-12-18T09:00",
+      "end": "2026-12-18T12:00",
+      "attendees": [
+        "a102@example.com"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "applicants": [
+    {
+      "applicant_id": "A-101",
+      "name": "Wanjiru Kamau (fictional)",
+      "product": "SME stock loan",
+      "business": "Retail shop, Kayole",
+      "phone": "0700 000 101",
+      "email": "a101@example.com",
+      "loan_requested_kes": 60000
+    },
+    {
+      "applicant_id": "A-102",
+      "name": "Joseph Mwangi (fictional)",
+      "product": "Agri dairy loan",
+      "business": "Dairy farmer, 6 cows, Kirinyaga",
+      "phone": "0700 000 102",
+      "email": "a102@example.com",
+      "loan_requested_kes": 90000
+    },
+    {
+      "applicant_id": "A-103",
+      "name": "Kevin Otieno (fictional)",
+      "product": "SME working-capital loan",
+      "business": "Phone accessories hawker, Nairobi CBD",
+      "phone": "0700 000 103",
+      "email": "a103@example.com",
+      "loan_requested_kes": 50000
+    }
+  ]
+}
