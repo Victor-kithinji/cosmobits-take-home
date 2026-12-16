@@ -20,7 +20,21 @@ uv run python -m app.main serve       # optional: the same MCP tools over HTTP, 
 uv run pytest                         # 63 tests, no network, no key
 ```
 
-Get a free key at Google AI Studio (Get API key). Without a key, `analyse`, `evaluate` and the tests still work. The chat prints how to add a key and exits.
+### Get a free Gemini API key (chat only)
+
+`analyse`, `evaluate` and the tests work without a key. For the chat:
+
+1. Go to [aistudio.google.com/apikey](https://aistudio.google.com/apikey) and sign in with a Google account. Accept the terms if asked.
+2. Click **Create API key**. If asked for a project, pick one or let Google create one. The free tier needs no billing.
+3. Copy the key into `.env` (the file you made from `.env.example`), with no quotes or spaces:
+
+   ```
+   GEMINI_API_KEY=your-key-here
+   ```
+
+4. Start the chat with `uv run python -m app.main chat` and try "Summarise applicant A-102."
+
+Keep the key private: `.env` is in `.gitignore`, so it is not committed. If the chat says the key was rejected, copy it again. If it says the free-tier limit was reached, wait a minute and retry; daily limits take longer to reset.
 
 ## How it works
 
@@ -61,7 +75,7 @@ The idea in one line: **rules decide, the LLM only talks, and only the terminal 
   - a dairy farmer: did the co-op pay every month, on the same date and about the same amount;
   - low-balance days in the week before a farmer's payday don't count against them;
   - agricultural loans run 12 months instead of 6.
-- **Score:** 50 plus the points from a written-down table (`utils._score_factors`). The three reasons are the rules that moved the score most, with real figures.
+- **Score:** 50 plus the points from a written-down table (`utils.score_factors`). The three reasons are the rules that moved the score most, with real figures.
   - Bands: LOW ≥70, MEDIUM 55–69, HIGH 40–54, VERY_HIGH <40.
   - Recommended amount: what 35% of net business income, minus existing loan repayments, repays over the term; halved for HIGH risk.
 
@@ -84,12 +98,12 @@ The idea in one line: **rules decide, the LLM only talks, and only the terminal 
   - The officer's own messages are redacted before they are sent.
   - Every LLM request goes through `utils.guarded_create`, which **refuses to send** if any applicant name, phone or email is still in it.
   - Emails are written with `{{applicant_name}}`; the real name and address are filled in locally after approval.
-- **No automatic decline:** the `Decision` enum has `RECOMMEND`, `RECOMMEND_REDUCED` and `REFER_TO_HUMAN`. An applicant the rules would not lend to gets `REFER_TO_HUMAN` and a flag saying "this is not a decline".
+- **No automatic decline:** the `Decision` enum has `RECOMMEND`, `RECOMMEND_REDUCED` and `REFER_TO_HUMAN`. An applicant the rules would not lend to gets `REFER_TO_HUMAN` and a flag saying "this is not a rejection".
 
 ### Part 3: the agent
 
 - **Model and loop:** Gemini on its free tier, through Google's OpenAI-compatible endpoint, runs a manual tool loop over the MCP tools. `GEMINI_MODEL` lists models in order: if one reaches its free-tier limit, the next one answers. Because the client is OpenAI-compatible, a self-hosted Ollama would need only a different URL.
-- **Runbook:** the agent's instructions live in [runbook.md](runbook.md): hard rules, how to use the tools, and a reply template with good and bad examples for each task (completed action, clash, unclear request, summary, email). Today's date, working hours and applicant ids are filled in from settings at start-up. It is the only place behaviour rules live: tool descriptions say only what each tool does. Edit the runbook to change how the agent answers, with no code change.
+- **Runbook:** the agent's instructions live in [runbook.md](runbook.md): hard rules, how to use the tools, and a reply template with examples for each task (completed action, clash, unclear request, summary, email). Today's date, working hours and applicant ids are filled in from settings at start-up. It is the only place behaviour rules live: tool descriptions say only what each tool does. Edit the runbook to change how the agent answers, with no code change.
 - **Approvals:** write tools only *propose*. `main.py` then shows the proposal (for an email, the full text and the real recipient), asks **Approve? [y/n]**, and only on "y" calls `utils.apply_proposal`. That function is not a tool, so the LLM can't reach it.
 - **No double-booking:** checked in code when the change is proposed and again just before it is written. A clash returns what it clashes with and the three nearest free slots.
 - **Asks when unclear:** if no time is given, two meetings match, a day can't be worked out or the applicant is unknown, the tool returns `needs_clarification` and the agent asks. "Tomorrow afternoon" proposes the earliest free slot from 13:00.
